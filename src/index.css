@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-black text-green-500 font-mono;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #15803d;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e;
+}
+
+/* Neo-Terminal Glass */
+/* Neo-Terminal Glass */
+.glass {
+  background: rgba(0, 0, 0, 0.85);
+  /* Darker */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 65, 0.1);
+  /* Reduced from 0.2 */
+  box-shadow: none;
+  /* Removed glow */
+}
+
+.glass-strong {
+  background: rgba(5, 10, 5, 0.95);
+  /* Even darker */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  /* Reduced from 0.3 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+  /* Mostly shadow, minimal green glow */
+}
+
+/* Text Gradients (Green style) */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600;
+}
+
+/* Input Styles */
+input,
+select,
+textarea {
+  @apply bg-black/80 border border-green-800/50 rounded-none px-4 py-2.5 text-green-100 font-mono;
+  @apply focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50;
+  @apply transition-all duration-200;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  @apply border-green-600/50;
+}
+
+/* Button Styles */
+.btn-premium {
+  @apply bg-green-600 hover:bg-green-500 text-black font-bold border border-green-400;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+/* Table Styles */
+table {
+  @apply w-full border-collapse;
+}
+
+th {
+  @apply bg-green-950/30 text-left px-4 py-3.5 font-bold text-green-400 text-xs uppercase tracking-wider font-mono;
+  @apply border-b border-green-800;
+}
+
+td {
+  @apply px-4 py-3 border-b border-green-900/30 text-green-100 font-mono text-sm;
+}
+
+tr:hover td {
+  @apply bg-green-900/20 text-green-50;
+}
+
+tr:hover {
+  @apply bg-slate-800/20;
+  backdrop-filter: blur(8px);
+}
+
+/* Card Styles */
+.card {
+  @apply glass-strong rounded-xl p-6 shadow-2xl;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stat Card Glow Effect */
+.stat-card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-glow::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.stat-card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Premium Button */
+.btn-premium {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent);
+  transition: left 0.5s;
+}
+
+.btn-premium:hover::before {
+  left: 100%;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.5);
+  opacity: 1;
+  cursor: pointer;
+}

@@ -1,0 +1,76 @@
+{
+  "name": "titan-ledger",
+  "private": true,
+  "version": "1.0.0",
+  "description": "高性能桌面端个人财务管理系统",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && electron-builder",
+    "preview": "vite preview",
+    "electron:build-main": "tsc -p tsconfig.electron.json && node -e \"require('fs').copyFileSync('node_modules/sql.js/dist/sql-wasm.wasm', 'dist-electron/sql-wasm.wasm')\"",
+    "electron:dev": "npm run electron:build-main && concurrently \"vite\" \"wait-on http://localhost:5173 && electron ./dist-electron/main.js\"",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@types/papaparse": "^5.5.2",
+    "clsx": "^2.1.1",
+    "d3": "^7.8.5",
+    "date-fns": "^3.0.6",
+    "lucide-react": "^0.303.0",
+    "papaparse": "^5.5.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.1",
+    "recharts": "^2.10.3",
+    "sql.js": "^1.10.3",
+    "tailwind-merge": "^3.4.0",
+    "yahoo-finance2": "^3.11.2",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.titanledger.app",
+    "productName": "Titan Ledger",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
